@@ -5,11 +5,11 @@ Design of an **8-channel EEG acquisition system** for a brain–computer interfa
 - **M1, discrete analog front end:** each channel is built from discrete stages (protection, instrumentation amplifier, filters, gain), digitized by a 12-bit ADC and read by an external STM32.
 - **M2, integrated front end:** a single **TI ADS1299** 24-bit biopotential ADC with an on-board STM32 and IMU, powered over USB.
 
-Schematics and PCBs are designed in **KiCad**.
+Designed in **KiCad**. This repo currently contains the schematics; the PCB layouts were not finished.
 
 > 🧠 **Built on PolyCortex's open EEG work.** The M1 analog front end is based directly on the acquisition boards published by [**PolyCortex**](https://github.com/PolyCortex/AcquisitionEEG), a student neurotechnology society at Polytechnique Montréal. Their v2.2 and v3.0 designs define the signal-chain architecture, component choices and filter specifications that M1 follows. This repo adapts that design rather than claiming it as original. See [Acknowledgments](#acknowledgments--polycortex) for exactly what was adopted and what was changed.
 
-> 🚧 **Status: work in progress.** Both schematics are complete. The M1 PCB layout is being routed, M2 is being prepared for fabrication, and the firmware is at an early polling stage. See [Roadmap](#roadmap).
+> 🚧 **Status:** both schematics are complete. The PCB layouts were not finished and no board was fabricated. The firmware is at an early polling stage. See [Roadmap](#roadmap).
 
 ---
 
@@ -82,8 +82,8 @@ The common-mode voltage of each channel is buffered, summed and inverted (LM324)
 - The STM32 sits **off-board on purpose**, keeping digital switching noise away from µV-level analog signals.
 
 <p align="center">
-  <img src="images/m1_pcb_layout.png" width="720" alt="M1 PCB layout in KiCad (in progress)">
-  <br><sub>M1 PCB in KiCad: SMD parts placed, routing in progress</sub>
+  <img src="images/m1_pcb_layout.png" width="720" alt="M1 PCB layout in KiCad (unfinished)">
+  <br><sub>M1 PCB in KiCad: SMD parts placed, routing not finished</sub>
 </p>
 
 ---
@@ -114,8 +114,8 @@ This is an early polling version. M2 firmware has not been started.
 
 ```
 hardware/
-  m1_discrete_afe/      KiCad project: schematic + PCB (in progress)
-  m2_ads1299/           KiCad project: schematic + PCB
+  m1_discrete_afe.kicad_*   M1 KiCad project and schematic
+  m2_ads1299.kicad_*        M2 KiCad project and schematic
 firmware/
   m1_stm32_ads7828/     STM32 HAL driver for the ADS7828
 images/                 Figures used in this README
